@@ -18,7 +18,8 @@
   const GALLERY = {
     // 'auto' — подтягивать файлы из папки gallery/ (GitHub API)
     // 'manifest' — читать массив imageList из gallery/gallery.json
-    // 'off' — скрыть секцию галереи
+    // 'off' — скрыть секцию работ
+    // Категория берётся из префикса файла: ui-..., concept-..., или key--Название
     mode: 'auto',
 
     owner: 'Zikyry-X',
@@ -47,7 +48,6 @@
       'nav.about': 'About',
       'nav.process': 'Process',
       'nav.work': 'Work',
-      'nav.gallery': 'Gallery',
       'nav.contact': 'Contact',
       'nav.menu': 'Menu',
 
@@ -89,15 +89,14 @@
       'process.s4t': 'Delivery',
       'process.s4d': 'I hand over files and screenshots, and show revisions. The work goes to the gallery.',
 
-      'work.label': 'Selected work',
-      'work.title1': 'Projects',
-      'work.title2': "I'm proud of",
-      'work.p1': 'Website and identity for a Roblox game development team. A single visual language, landing page and a UI system for future projects.',
-      'work.p1t1': 'Branding',
-      'work.p1t2': 'Web',
-      'work.p2': 'A component library for game interfaces: buttons, modals, inventory, shop. Dark theme and mobile-ready layouts.',
-      'work.p3': 'This very site: a minimalist dark portfolio template built with plain HTML, CSS and JavaScript — with an auto-updating gallery and RU/EN toggle.',
-      'work.view': 'View project',
+      'work.label': 'Work',
+      'work.title1': 'Interfaces',
+      'work.title2': 'you want to click',
+      'work.note': 'Click any work to open it full size.',
+      'work.fAll': 'All',
+      'work.fUi': 'Interfaces',
+      'work.fConcept': 'Concepts',
+      'work.hint': 'Works load from the gallery/ folder — new ones appear here automatically.',
 
       'gallery.label': 'Gallery',
       'gallery.title1': 'Experiments',
@@ -179,8 +178,9 @@
      3. ГАЛЕРЕЯ
      ======================================================= */
 
-  const grid = $('#galleryGrid');
-  const gallerySection = $('#gallery');
+  const grid = $('#workGrid');
+  const filtersEl = $('#workFilters');
+  const workSection = $('#work');
 
   function prettifyName(filename) {
     const base = filename
@@ -192,11 +192,24 @@
     return base.charAt(0).toUpperCase() + base.slice(1);
   }
 
+  const KIND_LABELS = {
+    ui: { ru: 'Интерфейсы', en: 'UI' },
+    concept: { ru: 'Концепты', en: 'Concept' }
+  };
+
   function parseName(filename) {
-    const [name, caption] = filename.replace(/\.[^.]+$/, '').split('--');
+    const base = filename.replace(/\.[^.]+$/, '');
+    const [nameWithKind, caption] = base.split('--');
+
+    let kind = '';
+    const m = nameWithKind.match(/^(ui|concept)-(.+)$/i);
+    const name = m ? m[2] : nameWithKind;
+    if (m) kind = m[1].toLowerCase();
+
     return {
       title: caption ? caption.trim() : prettifyName(name + '.x'),
-      file: filename
+      file: filename,
+      kind
     };
   }
 
@@ -240,7 +253,7 @@
     grid.innerHTML = '';
     for (let i = 0; i < count; i++) {
       const div = document.createElement('div');
-      div.className = 'gallery-skeleton';
+      div.className = 'work-skeleton';
       grid.appendChild(div);
     }
   }
@@ -256,6 +269,7 @@
 
   let galleryItems = [];
   let lightboxIndex = 0;
+  let activeFilter = 'all';
 
   // Живые цифры в блоке «Обо мне»: считаются по факту, без выдуманных значений
   function updateStats() {
@@ -263,38 +277,32 @@
     const projects = $('#statProjects');
     if (works) works.textContent = String(galleryItems.length);
     if (projects) {
-      const count = document.querySelectorAll('.project').length;
-      projects.textContent = String(count);
+      const concepts = galleryItems.filter((i) => i.kind === 'concept').length;
+      projects.textContent = String(concepts);
     }
   }
 
-  const canTilt = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  function kindLabel(kind, lang) {
+    const entry = KIND_LABELS[kind];
+    if (!entry) return '';
+    return lang === 'en' ? entry.en : entry.ru;
+  }
 
-  // Мягкий 3D-наклон карточки в сторону курсора
-  function attachTilt(el) {
-    if (!canTilt || reducedMotionGlobal) return;
-    let raf = 0;
-    const max = 7;
-
-    const onMove = (e) => {
-      const rect = el.getBoundingClientRect();
-      const px = (e.clientX - rect.left) / rect.width - 0.5;
-      const py = (e.clientY - rect.top) / rect.height - 0.5;
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        el.style.setProperty('--tiltX', (px * max).toFixed(2) + 'deg');
-        el.style.setProperty('--tiltY', (-py * max).toFixed(2) + 'deg');
+  function applyFilter(filter) {
+    activeFilter = filter;
+    if (filtersEl) {
+      $$('.filter', filtersEl).forEach((btn) => {
+        const on = btn.dataset.filter === filter;
+        btn.classList.toggle('is-active', on);
+        btn.setAttribute('aria-pressed', String(on));
       });
-    };
-
-    const onLeave = () => {
-      cancelAnimationFrame(raf);
-      el.style.setProperty('--tiltX', '0deg');
-      el.style.setProperty('--tiltY', '0deg');
-    };
-
-    el.addEventListener('mousemove', onMove);
-    el.addEventListener('mouseleave', onLeave);
+    }
+    if (!grid) return;
+    $$('.work-card', grid).forEach((card) => {
+      const kind = card.dataset.kind || '';
+      const show = filter === 'all' || kind === filter;
+      card.classList.toggle('is-hidden', !show);
+    });
   }
 
   function renderGallery(items) {
@@ -306,15 +314,22 @@
 
     if (!items.length) {
       renderEmpty(tr('gallery.empty'));
+      hideFilters();
       return;
     }
+
+    const kinds = new Set(items.map((i) => i.kind).filter(Boolean));
+    if (kinds.size < 2) hideFilters();
+
+    const lang = window.__zikyryLang || 'ru';
 
     items.forEach((item, index) => {
       const card = document.createElement('button');
       card.type = 'button';
-      card.className = 'gallery-item';
-      card.setAttribute('aria-label', item.title);
+      card.className = 'work-card';
+      card.dataset.kind = item.kind || '';
       card.dataset.index = String(index);
+      card.setAttribute('aria-label', item.title);
 
       const img = document.createElement('img');
       img.src = item.url;
@@ -322,23 +337,53 @@
       img.loading = 'lazy';
       img.decoding = 'async';
       img.addEventListener('load', () => img.classList.add('is-loaded'), { once: true });
-      img.addEventListener('error', () => card.remove(), { once: true });
 
-      card.appendChild(img);
-      card.addEventListener('click', () => openLightbox(index));
+      const caption = document.createElement('span');
+      caption.className = 'work-caption';
+
+      const name = document.createElement('span');
+      name.className = 'work-name';
+      name.textContent = item.title;
+
+      caption.appendChild(name);
+
+      if (item.kind) {
+        const tag = document.createElement('span');
+        tag.className = 'work-tag';
+        tag.dataset.kind = item.kind;
+        tag.textContent = kindLabel(item.kind, lang);
+        caption.appendChild(tag);
+      }
+
+      card.append(img, caption);
+      card.addEventListener('click', () => openLightbox(card.dataset.index | 0, card));
+      card.addEventListener('error', () => card.remove(), { once: true });
       attachTilt(card);
       grid.appendChild(card);
     });
+
+    if (activeFilter !== 'all') applyFilter(activeFilter);
+  }
+
+  function hideFilters() {
+    if (filtersEl) filtersEl.hidden = true;
   }
 
   async function initGallery() {
     if (!grid) return;
     if (GALLERY.mode === 'off') {
-      if (gallerySection) gallerySection.hidden = true;
+      if (workSection) workSection.hidden = true;
       return;
     }
 
     renderSkeletons(6);
+
+    if (filtersEl) {
+      filtersEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.filter');
+        if (btn) applyFilter(btn.dataset.filter);
+      });
+    }
 
     try {
       let items = [];
@@ -364,6 +409,7 @@
       galleryItems = [];
       updateStats();
       renderEmpty(tr('gallery.error'));
+      hideFilters();
     }
   }
 
@@ -380,20 +426,33 @@
   const lbNext = $('#lbNext');
   let lastFocused = null;
 
-  function showSlide(index) {
-    if (!galleryItems.length) return;
-    lightboxIndex = (index + galleryItems.length) % galleryItems.length;
-    const item = galleryItems[lightboxIndex];
+  // только видимые (с учётом фильтра) работы — листаем по ним
+  function visibleItems() {
+    const visible = $$('.work-card', grid || document).filter(
+      (c) => !c.classList.contains('is-hidden')
+    );
+    const indices = visible.map((c) => Number(c.dataset.index));
+    return indices.map((i) => galleryItems[i]).filter(Boolean);
+  }
+
+  function showSlide(position) {
+    const items = visibleItems();
+    if (!items.length) return;
+    const list = items;
+    lightboxIndex = (position + list.length) % list.length;
+    const item = list[lightboxIndex];
     lbImage.src = item.url;
     lbImage.alt = item.title;
     lbCaption.textContent = item.title;
-    lbCounter.textContent = `${String(lightboxIndex + 1).padStart(2, '0')} / ${String(galleryItems.length).padStart(2, '0')}`;
+    lbCounter.textContent = `${String(lightboxIndex + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}`;
   }
 
-  function openLightbox(index) {
+  function openLightbox(position, sourceEl) {
     if (!lightbox) return;
-    lastFocused = document.activeElement;
-    showSlide(index);
+    lastFocused = sourceEl || document.activeElement;
+    lightboxIndex = position;
+    if (lightboxIndex > 0) lightboxIndex = position;
+    showSlide(position);
     lightbox.hidden = false;
     requestAnimationFrame(() => lightbox.classList.add('is-open'));
     document.body.classList.add('is-locked');
@@ -431,6 +490,11 @@
     if (grid && !galleryItems.length) {
       const empty = $('.gallery-empty', grid);
       if (empty) empty.textContent = tr('gallery.error', window.__zikyryLang);
+    }
+    if (grid) {
+      $$('.work-tag', grid).forEach((tag) => {
+        tag.textContent = kindLabel(tag.dataset.kind, window.__zikyryLang);
+      });
     }
   });
 
