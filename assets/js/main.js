@@ -123,6 +123,18 @@
     }
   };
 
+  // Тексты, которых нет в разметке (динамические), но нужны на обоих языках
+  const DYNAMIC_RU = {
+    'gallery.empty': 'Пока пусто — новые работы скоро появятся.',
+    'gallery.error': 'Не удалось загрузить работы. Проверь соединение и обнови страницу.',
+    'lb.close': 'Закрыть',
+    'lb.prev': 'Предыдущая работа',
+    'lb.next': 'Следующая работа',
+    'work.fAll': 'Все',
+    'work.fUi': 'Интерфейсы',
+    'work.fConcept': 'Концепты'
+  };
+
   const RU_TEXTS = {};
   $$('[data-i18n]').forEach((el) => {
     RU_TEXTS[el.dataset.i18n] = el.innerHTML;
@@ -140,6 +152,8 @@
         el.textContent = dict[key];
       } else if (RU_TEXTS[key] != null) {
         el.innerHTML = RU_TEXTS[key];
+      } else if (DYNAMIC_RU[key] != null) {
+        el.textContent = DYNAMIC_RU[key];
       }
     });
 
@@ -170,8 +184,14 @@
   }
 
   const tr = (key, lang) => {
-    const dict = lang === 'en' ? TRANSLATIONS.en : null;
-    return (dict && dict[key]) || RU_TEXTS[key] || key;
+    const en = TRANSLATIONS.en;
+    if (lang === 'en' && en[key]) return en[key];
+    if (RU_TEXTS[key]) return RU_TEXTS[key];
+    if (DYNAMIC_RU[key]) return DYNAMIC_RU[key];
+    if (en[key]) return en[key];
+    // никогда не показываем пользователю «сырой» ключ перевода
+    console.warn('[i18n] нет текста для ключа:', key);
+    return '';
   };
 
   /* =======================================================
@@ -235,6 +255,26 @@
     return items
       .filter((item) => item.type === 'file' && GALLERY.extensions.test(item.name))
       .map((item) => ({ ...parseName(item.name), url: item.download_url || rawUrl(item.name) }))
+      .sort(sortByName);
+  }
+
+  // Список файлов прямо из папки (не в каждой среде доступен) — просто 404, если нет
+  async function fetchDirectory() {
+    const res = await fetch(`${GALLERY.folder}/`, { cache: 'no-store' });
+    if (!res.ok) throw new Error('Directory listing: ' + res.status);
+    const html = await res.text();
+    const files = new Set();
+    // ссылки в листинге могут быть и относительными ("file.jpg"), и абсолютными ("/gallery/file.jpg")
+    const re = /href="([^"]+\.(?:jpe?g|png|webp|avif|gif))(?:\?[^"]*)?"/gi;
+    let m;
+    while ((m = re.exec(html))) {
+      const full = m[1].split('?')[0];
+      const name = decodeURIComponent(full.split('/').pop());
+      if (GALLERY.extensions.test(name)) files.add(name);
+    }
+    if (!files.size) throw new Error('Directory listing: empty');
+    return Array.from(files)
+      .map((name) => ({ ...parseName(name), url: localUrl(name) }))
       .sort(sortByName);
   }
 
@@ -385,27 +425,34 @@
       });
     }
 
-    try {
-      let items = [];
-      if (GALLERY.mode === 'manifest') {
-        items = imageList.length
-          ? imageList.map((name) => ({ ...parseName(name), url: localUrl(name) })).sort(sortByName)
-          : await fetchManifest();
-      } else {
-        items = await fetchFromGitHub();
+    // Порядок источников:
+    // 1) gallery/gallery.json — обычный файл, работает всегда и везде
+    // 2) листинг папки gallery/ — если сервер его отдаёт
+    // 3) GitHub API — актуальный список из репозитория (запасной вариант)
+    const loaders = [
+      ['manifest', fetchManifest],
+      ['directory', fetchDirectory],
+      ['github', fetchFromGitHub]
+    ];
+
+    if (GALLERY.mode === 'manifest') {
+      loaders.splice(2, 1);
+    }
+
+    let shown = false;
+    for (const [name, loader] of loaders) {
+      try {
+        const items = await loader();
+        if (!items.length) continue;
+        renderGallery(items);
+        shown = true;
+        break;
+      } catch (err) {
+        console.info(`[gallery] источник "${name}" недоступен:`, err.message);
       }
-      renderGallery(items);
-    } catch (err) {
-      // Локальный предпросмотр: если папку не видно через API, показываем
-      // известные файлы по прямым ссылкам
-      console.warn('[gallery]', err);
-      if (GALLERY.mode === 'auto') {
-        try {
-          const items = await fetchManifest();
-          renderGallery(items);
-          return;
-        } catch (e) {}
-      }
+    }
+
+    if (!shown) {
       galleryItems = [];
       updateStats();
       renderEmpty(tr('gallery.error'));
