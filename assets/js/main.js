@@ -60,19 +60,18 @@
       'about.label': 'About me',
       'about.title1': 'Design that',
       'about.title2': 'never gets in the way.',
-      'about.p1': "Hi, I'm Zikyry. I design interfaces for Roblox: game HUDs, menus, shops, inventories and landing pages for teams. I love minimalism, tidy grids and thoughtful states — so a game feels whole and effortless.",
-      'about.p2': 'I work in Figma, build interactive prototypes and hand off designs that developers actually enjoy implementing: tokens, components, specs. On the side I grow my own projects and the AmetystTeam.',
+      'about.p1': "Hi, I'm Zikyry. An aspiring UI/UX designer crafting interfaces for Roblox — HUDs, menus, shops and inventories. I love minimalism, tidy grids and thoughtful states, so a game feels whole and effortless.",
+      'about.p2': 'I work in Figma and Roblox Studio: drawing screens, building components and porting them into the game with Lua. I learn from every project and keep growing this portfolio.',
       'about.fact1k': 'Experience',
-      'about.fact1v': '2+ years in interface design',
-      'about.fact2k': 'Platform',
-      'about.fact2v': 'Roblox — desktop & mobile',
-      'about.fact3k': 'Tools',
-      'about.fact3v': 'Figma, Photoshop, After Effects, Blender',
-      'about.fact4k': 'Code',
-      'about.fact4v': 'HTML/CSS, basic Luau',
-      'about.stat1': 'screens & layouts',
-      'about.stat2': 'projects in progress',
-      'about.stat3': 'years in design',
+      'about.fact1v': 'Under a year in interface design',
+      'about.fact2k': 'Tools',
+      'about.fact2v': 'Figma, Roblox Studio',
+      'about.fact3k': 'Code',
+      'about.fact3v': 'Lua in Roblox Studio',
+      'about.fact4k': 'Status',
+      'about.fact4v': 'Looking for first projects',
+      'about.stat1': 'works in the gallery',
+      'about.stat2': 'projects in the portfolio',
 
       'work.label': 'Selected work',
       'work.title1': 'Projects',
@@ -241,10 +240,23 @@
   let galleryItems = [];
   let lightboxIndex = 0;
 
+  // Живые цифры в блоке «Обо мне»: считаются по факту, без выдуманных значений
+  function updateStats() {
+    const works = $('#statWorks');
+    const projects = $('#statProjects');
+    if (works) works.textContent = String(galleryItems.length);
+    if (projects) {
+      const count = document.querySelectorAll('.project').length;
+      projects.textContent = String(count);
+    }
+  }
+
   function renderGallery(items) {
     if (!grid) return;
     galleryItems = items;
     grid.innerHTML = '';
+
+    updateStats();
 
     if (!items.length) {
       renderEmpty(tr('gallery.empty'));
@@ -302,6 +314,8 @@
           return;
         } catch (e) {}
       }
+      galleryItems = [];
+      updateStats();
       renderEmpty(tr('gallery.error'));
     }
   }
