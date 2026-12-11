@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zikyry — UI/UX-дизайнер интерфейсов для Roblox</title>
+  <meta name="description" content="Портфолио Zikyry — UI/UX-дизайнера игровых интерфейсов для Roblox. Тёмная тема, аккуратная сетка, Figma-прототипы и готовые экраны.">
+  <meta name="theme-color" content="#08080a">
+  <link rel="canonical" href="https://zikyry-x.github.io/portfolio-ui/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Zikyry — UI/UX Designer">
+  <meta property="og:description" content="Дизайню интерфейсы для Roblox: HUD, меню, магазины и лендинги. Figma → готовые экраны.">
+  <meta property="og:url" content="https://zikyry-x.github.io/portfolio-ui/">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <script>
+    /* Класс js включает анимации появления только при работе скриптов */
+    document.documentElement.classList.add('js');
+    try {
+      var saved = localStorage.getItem('zikyry-lang');
+      if (saved === 'en' || saved === 'ru') document.documentElement.lang = saved;
+    } catch (e) {}
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Zikyry",
+    "url": "https://zikyry-x.github.io/portfolio-ui/",
+    "jobTitle": "UI/UX Designer",
+    "knowsAbout": ["UI design", "UX design", "Roblox interfaces", "Figma", "Design systems"],
+    "sameAs": ["https://github.com/Zikyry-X"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Перейти к содержимому</a>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+
+  <!-- ================= ШАПКА ================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="logo" href="#top" aria-label="Zikyry — на главную">Zikyry<span class="logo-dot">.</span></a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#about" data-i18n="nav.about">Обо мне</a>
+        <a href="#work" data-i18n="nav.work">Работы</a>
+        <a href="#gallery" data-i18n="nav.gallery">Галерея</a>
+        <a href="#contact" data-i18n="nav.contact">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language">EN</button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu">
+          <span class="menu-toggle-label" data-i18n="nav.menu">Меню</span>
+          <span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Мобильное меню -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav aria-label="Мобильная навигация">
+      <a href="#about"><span>01</span><span data-i18n="nav.about">Обо мне</span></a>
+      <a href="#work"><span>02</span><span data-i18n="nav.work">Работы</span></a>
+      <a href="#gallery"><span>03</span><span data-i18n="nav.gallery">Галерея</span></a>
+      <a href="#contact"><span>04</span><span data-i18n="nav.contact">Контакты</span></a>
+    </nav>
+    <div class="mobile-menu-foot">
+      <a href="https://github.com/Zikyry-X" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://t.me/zikyry" target="_blank" rel="noopener">Telegram</a>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="top">
+      <div class="container">
+        <p class="eyebrow reveal">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span data-i18n="hero.badge">Открыт к проектам и коллаборациям</span>
+        </p>
+
+        <h1 class="hero-name reveal" data-delay="1">ZIKYRY<span class="accent">.</span></h1>
+
+        <div class="hero-bottom">
+          <p class="hero-role reveal" data-delay="2">
+            <span class="serif" data-i18n="hero.roleSerif">UI/UX-дизайнер</span>
+            <span data-i18n="hero.roleRest">интерфейсов для Roblox</span>
+          </p>
+
+          <div class="hero-side reveal" data-delay="3">
+            <p class="hero-text" data-i18n="hero.text">
+              Проектирую чистые и быстрые интерфейсы — от первых набросков в Figma до готовых экранов в игре.
+              Минимализм, аккуратная сетка и внимание к деталям.
+            </p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="#work">
+                <span data-i18n="hero.ctaWork">Смотреть работы</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <a class="btn btn-ghost" href="#contact" data-i18n="hero.ctaContact">Связаться</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container hero-foot">
+        <span class="hero-foot-item" data-i18n="hero.location">Челябинск · UTC+5</span>
+        <a class="scroll-hint" href="#about" aria-label="Прокрутить вниз">
+          <span data-i18n="hero.scroll">Листай</span>
+          <span class="scroll-line" aria-hidden="true"></span>
+        </a>
+        <span class="hero-foot-item">© 2026</span>
+      </div>
+    </section>
+
+    <!-- ================= БЕГУЩАЯ СТРОКА ================= -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>UI/UX Design</span><i>✦</i>
+        <span>Roblox Interfaces</span><i>✦</i>
+        <span>Figma</span><i>✦</i>
+        <span>Design Systems</span><i>✦</i>
+        <span>Prototyping</span><i>✦</i>
+        <span>Game HUD</span><i>✦</i>
+        <span>UI/UX Design</span><i>✦</i>
+        <span>Roblox Interfaces</span><i>✦</i>
+        <span>Figma</span><i>✦</i>
+        <span>Design Systems</span><i>✦</i>
+        <span>Prototyping</span><i>✦</i>
+        <span>Game HUD</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ================= ОБО МНЕ ================= -->
+    <section class="section" id="about">
+      <div class="container section-grid">
+        <div class="section-label reveal">
+          <span>01</span>
+          <span data-i18n="about.label">Обо мне</span>
+        </div>
+
+        <div class="section-body">
+          <h2 class="section-title reveal">
+            <span data-i18n="about.title1">Дизайн, который</span>
+            <span class="serif" data-i18n="about.title2">не мешает играть.</span>
+          </h2>
+
+          <p class="lead reveal" data-delay="1" data-i18n="about.p1">
+            Привет, я Zikyry. Дизайню интерфейсы для Roblox: игровые HUD, меню, магазины, инвентари
+            и лендинги для команд. Люблю минимализм, аккуратную сетку и продуманные состояния —
+            чтобы игра ощущалась цельной и лёгкой.
+          </p>
+          <p class="lead reveal" data-delay="2" data-i18n="about.p2">
+            Работаю в Figma, собираю интерактивные прототипы и передаю макеты так, чтобы разработчикам
+            было просто: токены, компоненты, спецификации. Параллельно развиваю собственные проекты
+            и команду AmetystTeam.
+          </p>
+
+          <div class="facts reveal" data-delay="3">
+            <div class="fact">
+              <span class="fact-k" data-i18n="about.fact1k">Опыт</span>
+              <span class="fact-v" data-i18n="about.fact1v">2+ года в дизайне интерфейсов</span>
+            </div>
+            <div class="fact">
+              <span class="fact-k" data-i18n="about.fact2k">Платформа</span>
+              <span class="fact-v" data-i18n="about.fact2v">Roblox — ПК и мобильные</span>
+            </div>
+            <div class="fact">
+              <span class="fact-k" data-i18n="about.fact3k">Инструменты</span>
+              <span class="fact-v" data-i18n="about.fact3v">Figma, Photoshop, After Effects, Blender</span>
+            </div>
+            <div class="fact">
+              <span class="fact-k" data-i18n="about.fact4k">Код</span>
+              <span class="fact-v" data-i18n="about.fact4v">HTML/CSS, базовый Luau</span>
+            </div>
+          </div>
+
+          <div class="stats reveal" data-delay="4">
+            <div class="stat">
+              <span class="stat-num">30<em>+</em></span>
+              <span class="stat-label" data-i18n="about.stat1">экранов и макетов</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num">5</span>
+              <span class="stat-label" data-i18n="about.stat2">проектов в работе</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num">2<em>+</em></span>
+              <span class="stat-label" data-i18n="about.stat3">года в дизайне</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ПРОЕКТЫ ================= -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-label section-label--inline">
+            <span>02</span>
+            <span data-i18n="work.label">Избранные работы</span>
+          </div>
+          <h2 class="section-title">
+            <span data-i18n="work.title1">Проекты,</span>
+            <span class="serif" data-i18n="work.title2">которыми горжусь</span>
+          </h2>
+        </div>
+
+        <div class="projects">
+          <!-- Проект 1 -->
+          <article class="project reveal">
+            <a class="project-media" href="https://github.com/Zikyry-X/AmetystTeam" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="gallery/01-interface-study.jpg" alt="" loading="lazy" width="1600" height="1000">
+            </a>
+            <div class="project-info">
+              <div class="project-top">
+                <h3>AmetystTeam</h3>
+                <span class="project-year">2025</span>
+              </div>
+              <p data-i18n="work.p1">Сайт и айдентика команды разработчиков Roblox-игр. Единый визуальный стиль, лендинг и UI-система для будущих проектов.</p>
+              <ul class="tags">
+                <li data-i18n="work.p1t1">Брендинг</li>
+                <li data-i18n="work.p1t2">Web</li>
+                <li>UI</li>
+              </ul>
+              <a class="project-link" href="https://github.com/Zikyry-X/AmetystTeam" target="_blank" rel="noopener">
+                <span data-i18n="work.view">Смотреть проект</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Проект 2 -->
+          <article class="project reveal">
+            <a class="project-media" href="#gallery" tabindex="-1" aria-hidden="true">
+              <img src="gallery/03-design-system.jpg" alt="" loading="lazy" width="1600" height="1600">
+            </a>
+            <div class="project-info">
+              <div class="project-top">
+                <h3>Roblox UI Kit</h3>
+                <span class="project-year">2025</span>
+              </div>
+              <p data-i18n="work.p2">Библиотека компонентов для игровых интерфейсов: кнопки, модальные окна, инвентарь, магазин. Тёмная тема и адаптив под мобильные.</p>
+              <ul class="tags">
+                <li>UI Kit</li>
+                <li>Figma</li>
+                <li>Roblox</li>
+              </ul>
+              <a class="project-link" href="#gallery">
+                <span data-i18n="work.view">Смотреть проект</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Проект 3 -->
+          <article class="project reveal">
+            <a class="project-media" href="https://github.com/Zikyry-X/portfolio-ui" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="gallery/02-motion-exploration.jpg" alt="" loading="lazy" width="1000" height="1250">
+            </a>
+            <div class="project-info">
+              <div class="project-top">
+                <h3>Portfolio UI</h3>
+                <span class="project-year">2026</span>
+              </div>
+              <p data-i18n="work.p3">Этот сайт: минималистичный тёмный шаблон портфолио на чистом HTML, CSS и JavaScript — с галереей, которая сама подтягивает работы, и переключением RU/EN.</p>
+              <ul class="tags">
+                <li>Web</li>
+                <li>Design</li>
+                <li>Code</li>
+              </ul>
+              <a class="project-link" href="https://github.com/Zikyry-X/portfolio-ui" target="_blank" rel="noopener">
+                <span data-i18n="work.view">Смотреть проект</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ГАЛЕРЕЯ ================= -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-label section-label--inline">
+              <span>03</span>
+              <span data-i18n="gallery.label">Галерея</span>
+            </div>
+            <h2 class="section-title">
+              <span data-i18n="gallery.title1">Эксперименты</span>
+              <span class="serif" data-i18n="gallery.title2">& фрагменты работ</span>
+            </h2>
+          </div>
+          <p class="section-note" data-i18n="gallery.note">Концепты, моушн-этюды и детали интерфейсов. Нажми на картинку, чтобы посмотреть крупнее.</p>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid" aria-live="polite">
+          <noscript>
+            <p class="gallery-empty">Для галереи включите JavaScript. / Please enable JavaScript for the gallery.</p>
+          </noscript>
+        </div>
+
+        <p class="gallery-hint reveal" data-i18n="gallery.hint">
+          Пополняется регулярно — новые работы появляются здесь автоматически.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= КОНТАКТЫ =================
+         КОНТАКТЫ: замени ссылки ниже на свои
+    -->
+    <section class="section section-contact" id="contact">
+      <div class="container">
+        <div class="section-label reveal">
+          <span>04</span>
+          <span data-i18n="contact.label">Контакты</span>
+        </div>
+
+        <h2 class="contact-title reveal">
+          <span data-i18n="contact.title1">Есть идея?</span>
+          <span class="serif" data-i18n="contact.title2">Давай обсудим.</span>
+        </h2>
+
+        <p class="lead contact-lead reveal" data-i18n="contact.text">
+          Открыт к заказам и коллаборациям. Пиши в Telegram — отвечаю в течение дня.
+        </p>
+
+        <div class="contact-list reveal" data-delay="1">
+          <a class="contact-row" href="https://github.com/Zikyry-X" target="_blank" rel="noopener">
+            <span class="contact-key">GitHub</span>
+            <span class="contact-val">@Zikyry-X</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+          <a class="contact-row" href="https://t.me/zikyry" target="_blank" rel="noopener">
+            <span class="contact-key">Telegram</span>
+            <span class="contact-val">@zikyry</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+          <a class="contact-row" href="mailto:zikyry.design@gmail.com">
+            <span class="contact-key">Email</span>
+            <span class="contact-val">zikyry.design@gmail.com</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+        </div>
+
+        <div class="contact-foot reveal" data-delay="2">
+          <a class="btn btn-primary btn-lg" href="https://t.me/zikyry" target="_blank" rel="noopener">
+            <span data-i18n="contact.cta">Написать в Telegram</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <span class="contact-availability">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-i18n="contact.available">Свободен для новых проектов</span>
+          </span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Zikyry</span>
+      <span class="footer-note" data-i18n="footer.note">Сделано с вниманием к деталям</span>
+      <a href="#top" class="footer-top">
+        <span data-i18n="footer.top">Наверх</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- ================= ЛАЙТБОКС ГАЛЕРЕИ ================= -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр работы" hidden>
+    <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="Закрыть">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Предыдущая работа">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    </button>
+    <figure class="lb-figure">
+      <img id="lbImage" src="" alt="">
+      <figcaption id="lbCaption"></figcaption>
+      <span class="lb-counter" id="lbCounter"></span>
+    </figure>
+    <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Следующая работа">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
