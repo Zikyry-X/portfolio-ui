@@ -247,6 +247,7 @@ section.block{position:relative;z-index:1;padding-block:clamp(72px,10vw,128px)}
 
 /* Contact */
 .contact-list{margin-top:40px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--s2);overflow:hidden}
+.contact-list:empty{display:none}
 .contact-row{display:grid;grid-template-columns:120px 1fr auto;align-items:center;gap:16px;padding:20px 28px;border-bottom:1px solid var(--line);width:100%;text-align:left;transition:background var(--d1) var(--ease)}
 .contact-list li:last-child .contact-row{border-bottom:0}
 a.contact-row:hover,button.contact-row:hover{background:var(--s3)}
@@ -425,14 +426,10 @@ a.contact-row:hover,button.contact-row:hover{background:var(--s3)}
         <p class="kicker" data-i18n="contact_kicker">Контакты</p>
         <h2 class="h2" data-i18n="contact_title">Есть идея? Давай обсудим</h2>
       </div>
-      <ul class="contact-list reveal">
-        <li><a class="contact-row" href="https://github.com/Zikyry-X" target="_blank" rel="noopener"><span class="c-label">GitHub</span><span class="c-value">@Zikyry-X</span><span class="c-hint" data-i18n="c_open">открыть профиль</span></a></li>
-        <li><a class="contact-row" href="https://t.me/zikyry" target="_blank" rel="noopener"><span class="c-label">Telegram</span><span class="c-value">@zikyry</span><span class="c-hint" data-i18n="c_write">написать</span></a></li>
-        <li><button class="contact-row" type="button" id="discord" data-copy="zikyry"><span class="c-label">Discord</span><span class="c-value">zikyry</span><span class="c-hint" id="discordHint" aria-live="polite" data-i18n="copy_hint">нажми, чтобы скопировать</span></button></li>
-        <li><a class="contact-row" href="mailto:zikyry.design@gmail.com"><span class="c-label">Email</span><span class="c-value">zikyry.design@gmail.com</span><span class="c-hint" data-i18n="c_write">написать</span></a></li>
-      </ul>
+      <!-- строки контактов строятся из assets/js/site-config.js -->
+      <ul class="contact-list reveal"></ul>
       <div class="contact-cta reveal">
-        <a class="btn btn-primary" href="https://t.me/zikyry" target="_blank" rel="noopener" data-i18n="contact_cta">Написать в Telegram</a>
+        <a class="btn btn-primary" href="#" rel="noopener" data-i18n="contact_cta">Написать в Telegram</a>
         <span class="free"><span class="dot" aria-hidden="true"></span><span data-i18n="contact_free">Свободен для новых проектов</span></span>
       </div>
     </div>
@@ -605,6 +602,8 @@ a.contact-row:hover,button.contact-row:hover{background:var(--s3)}
   }
 
   /* ---------- Discord copy ---------- */
+  // строки контактов приходят из site-config.js: элемента может не быть,
+  // если Discord не заполнен — тогда копирование просто не включаем
   var discord = document.getElementById('discord');
   var discordHint = document.getElementById('discordHint');
   var copyTimer = null;
@@ -616,7 +615,7 @@ a.contact-row:hover,button.contact-row:hover{background:var(--s3)}
     try { document.execCommand('copy'); } catch (e) {}
     document.body.removeChild(ta);
   }
-  discord.addEventListener('click', function () {
+  if (discord && discordHint) discord.addEventListener('click', function () {
     var text = discord.getAttribute('data-copy');
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).catch(function () { fallbackCopy(text); });

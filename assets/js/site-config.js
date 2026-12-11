@@ -60,24 +60,22 @@ window.SITE_CONFIG = {
    * Оставьте пустым ('') — строка просто исчезнет из списка.
    */
   links: {
-    // Telegram: только username без @ и без ссылки
-    telegram: '',
+    // Впишите свои. Пустое '' — строки не будет на сайте.
 
-    // Email: полный адрес. Письмо откроется в почтовой программе
-    email: 'zikyry666@gmail.com',
-
-    // Discord: username. По клику копируется в буфер обмена
-    discord: 'ferrarik_12378',
-
-    // GitHub: username без @
-    github: 'Zikyry-X'
+    telegram: '',   // только username: zikyry, без @ и без t.me/
+    email: '',      // полный адрес: name@mail.com
+    discord: '',    // username, копируется по клику
+    github: ''      // username без @
   },
 
-  /* ---------- О себе ---------- */
+  /* ---------- О себе ---------- *
+   * Впишите свой текст. Пока строки пустые, на сайте остаётся
+   * текст из index.html.
+   */
   about: {
     text: {
-      ru: 'Рисую интерфейсы для Roblox-игр в Figma и собираю их в Roblox Studio на Lua. Опыта меньше года, поэтому я не обещаю громких кейсов — только аккуратную работу, понятные сроки и честную обратную связь.',
-      en: 'I design interfaces for Roblox games in Figma and build them in Roblox Studio with Lua. I have less than a year of experience, so I don\'t promise big cases — just careful work, clear timelines and honest feedback.'
+      ru: '',
+      en: ''
     }
   },
 

@@ -112,9 +112,20 @@
       list.appendChild(li);
     });
 
-    // кнопка «написать в Telegram» ведёт туда же, куда строка Telegram
+    // кнопка «написать в Telegram» ведёт туда же, куда строка Telegram.
+    // нет Telegram — ведём на почту; нет и её — кнопку убираем совсем,
+    // чтобы не оставлять ссылку в никуда
     var cta = document.querySelector('.contact-cta .btn');
-    if (cta && tg) cta.href = 'https://t.me/' + tg;
+    if (cta) {
+      if (tg) {
+        cta.href = 'https://t.me/' + tg;
+        cta.target = '_blank';
+      } else if (mail) {
+        cta.href = 'mailto:' + mail;
+      } else {
+        cta.remove();
+      }
+    }
 
     // тексты подсказок подставит основной скрипт через data-i18n
   }
@@ -157,8 +168,8 @@
 
     function put(key, value) {
       if (value == null) return;
-      if (value.ru != null) shared.ru[key] = value.ru;
-      if (value.en != null) shared.en[key] = value.en;
+      if (value.ru) shared.ru[key] = value.ru;
+      if (value.en) shared.en[key] = value.en;
     }
 
     put('hero_role', id.role);
