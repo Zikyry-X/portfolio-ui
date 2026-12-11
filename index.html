@@ -481,7 +481,9 @@ a.contact-row:hover,button.contact-row:hover{background:var(--s3)}
       works_kicker: 'Портфолио', works_title: 'Работы',
       f_all: 'Все', f_ui: 'Интерфейсы', f_concept: 'Концепты',
       tag_ui: 'Интерфейсы', tag_concept: 'Концепты',
-      works_empty: 'В этой категории пока нет работ', works_loading: 'Загружаю работы',
+      works_empty: 'В этой категории пока нет работ',
+      works_none: 'Работы появятся здесь, как только я добавлю их в портфолио',
+      works_loading: 'Загружаю работы',
       lb_close: 'Закрыть', lb_prev: 'Назад', lb_next: 'Вперёд',
       contact_kicker: 'Контакты', contact_title: 'Есть идея? Давай обсудим',
       c_open: 'открыть профиль', c_write: 'написать',
@@ -510,7 +512,9 @@ a.contact-row:hover,button.contact-row:hover{background:var(--s3)}
       works_kicker: 'Portfolio', works_title: 'Work',
       f_all: 'All', f_ui: 'Interfaces', f_concept: 'Concepts',
       tag_ui: 'Interfaces', tag_concept: 'Concepts',
-      works_empty: 'No works in this category yet', works_loading: 'Loading works',
+      works_empty: 'No works in this category yet',
+      works_none: 'Works will appear here once I add them to the portfolio',
+      works_loading: 'Loading works',
       lb_close: 'Close', lb_prev: 'Previous', lb_next: 'Next',
       contact_kicker: 'Contact', contact_title: 'Got an idea? Let’s talk',
       c_open: 'open profile', c_write: 'write',
@@ -634,7 +638,7 @@ a.contact-row:hover,button.contact-row:hover{background:var(--s3)}
   /* ---------- Gallery ---------- */
   var EXT = /\.(jpe?g|png|webp|avif|gif|svg)$/i;
   var CATS = { ui: 1, concept: 1 };
-  var DEFAULT_FILES = ['ui-shop.svg', 'ui-hud.svg', 'ui-inventory.svg', 'concept-motion.svg', 'concept-map.svg'];
+
   var REPO_API = 'https://api.github.com/repos/Zikyry-X/portfolio-ui/contents/gallery?ref=main';
 
   var items = [];
@@ -711,26 +715,30 @@ a.contact-row:hover,button.contact-row:hover{background:var(--s3)}
   }
 
   function loadGallery() {
-    // file:// blocks fetch, so use the built-in demo list for local preview
-    if (location.protocol === 'file:') return Promise.resolve(DEFAULT_FILES);
+    // нет файлов — пустой список, без выдуманных работ
+    if (location.protocol === 'file:') return Promise.resolve([]);
     var sources = [fromJson, fromListing, fromGithub];
     var chain = Promise.reject();
     sources.forEach(function (src) {
       chain = chain.catch(function () { try { return src(); } catch (e) { return Promise.reject(e); } });
     });
-    return chain.catch(function () { return DEFAULT_FILES; });
+    return chain.catch(function () { return []; });
   }
 
   function visible() { return items.filter(function (w) { return filter === 'all' || (w.cat && w.cat === filter); }); }
 
   function renderGrid() {
     grid.textContent = '';
+    syncFilters();
     if (loading) {
       var l = document.createElement('p'); l.className = 'grid-msg'; l.textContent = t('works_loading') || ''; grid.appendChild(l); return;
     }
     var list = visible();
     if (!list.length) {
-      var m = document.createElement('p'); m.className = 'grid-msg'; m.textContent = t('works_empty') || ''; grid.appendChild(m); return;
+      var m = document.createElement('p'); m.className = 'grid-msg';
+      // пусто вообще или пусто только в выбранной категории — разные тексты
+      m.textContent = t(items.length ? 'works_empty' : 'works_none') || '';
+      grid.appendChild(m); return;
     }
     list.forEach(function (w, idx) {
       var b = document.createElement('button');
@@ -750,6 +758,14 @@ a.contact-row:hover,button.contact-row:hover{background:var(--s3)}
       b.addEventListener('click', function () { openLb(idx, b); });
       grid.appendChild(b);
     });
+  }
+
+  // пока работ нет, фильтры «Интерфейсы / Концепты» только мешают
+  function syncFilters() {
+    var bar = document.querySelector('.filters');
+    if (!bar) return;
+    var hasCats = items.some(function (w) { return w.cat; });
+    bar.hidden = !items.length || !hasCats;
   }
 
   document.querySelectorAll('[data-filter]').forEach(function (btn) {
