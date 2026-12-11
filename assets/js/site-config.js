@@ -62,10 +62,10 @@ window.SITE_CONFIG = {
   links: {
     // Впишите свои. Пустое '' — строки не будет на сайте.
 
-    telegram: '',   // только username: zikyry, без @ и без t.me/
-    email: '',      // полный адрес: name@mail.com
-    discord: '',    // username, копируется по клику
-    github: ''      // username без @
+    telegram: '',                 // только username: zikyry, без @ и без t.me/
+    email: 'zikyry666@gmail.com', // полный адрес: name@mail.com
+    discord: 'ferrarik_12378',    // username, копируется по клику
+    github: 'Zikyry-X'            // username без @
   },
 
   /* ---------- О себе ---------- *
