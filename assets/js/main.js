@@ -62,7 +62,7 @@
 
       'about.label': 'About me',
       'about.title1': 'Design that',
-      'about.title2': 'never gets in the way.',
+      'about.title2': "never gets in the way",
       'about.p1': "Hi, I'm Zikyry. An aspiring UI/UX designer crafting interfaces for Roblox — HUDs, menus, shops and inventories. I love minimalism, tidy grids and thoughtful states, so a game feels whole and effortless.",
       'about.p2': 'I work in Figma and Roblox Studio: drawing screens, building components and porting them into the game with Lua. I learn from every project and keep growing this portfolio.',
       'about.fact1k': 'Experience',
@@ -92,7 +92,7 @@
       'work.label': 'Work',
       'work.title1': 'Interfaces',
       'work.title2': 'you want to click',
-      'work.note': 'Click any work to open it full size.',
+      'work.note': 'Click any work to open it full size',
       'work.fAll': 'All',
       'work.fUi': 'Interfaces',
       'work.fConcept': 'Concepts',
@@ -108,7 +108,7 @@
 
       'contact.label': 'Contact',
       'contact.title1': 'Got an idea?',
-      'contact.title2': "Let's talk.",
+      'contact.title2': "Let's talk",
       'contact.text': "I'm open to commissions and collaborations. Message me on Telegram — I usually reply within a day.",
       'contact.copy': 'click to copy',
       'contact.cta': 'Message on Telegram',
@@ -345,35 +345,6 @@
     });
   }
 
-  const canTilt = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-  // Мягкий 3D-наклон карточки в сторону курсора
-  function attachTilt(el) {
-    if (!canTilt || reducedMotionGlobal) return;
-    let raf = 0;
-    const max = 7;
-
-    const onMove = (e) => {
-      const rect = el.getBoundingClientRect();
-      const px = (e.clientX - rect.left) / rect.width - 0.5;
-      const py = (e.clientY - rect.top) / rect.height - 0.5;
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        el.style.setProperty('--tiltX', (px * max).toFixed(2) + 'deg');
-        el.style.setProperty('--tiltY', (-py * max).toFixed(2) + 'deg');
-      });
-    };
-
-    const onLeave = () => {
-      cancelAnimationFrame(raf);
-      el.style.setProperty('--tiltX', '0deg');
-      el.style.setProperty('--tiltY', '0deg');
-    };
-
-    el.addEventListener('mousemove', onMove);
-    el.addEventListener('mouseleave', onLeave);
-  }
-
   function renderGallery(items) {
     if (!grid) return;
     galleryItems = items;
@@ -427,7 +398,6 @@
       card.append(img, caption);
       card.addEventListener('click', () => openLightbox(card.dataset.index | 0, card));
       card.addEventListener('error', () => card.remove(), { once: true });
-      if (typeof attachTilt === 'function') attachTilt(card);
       grid.appendChild(card);
     });
 
@@ -598,7 +568,7 @@
         }
         if (hint) {
           const original = hint.textContent;
-          hint.textContent = window.__zikyryLang === 'en' ? 'copied!' : 'скопировано!';
+          hint.textContent = window.__zikyryLang === 'en' ? 'copied' : 'скопировано';
           discordBtn.classList.add('is-copied');
           setTimeout(() => {
             hint.textContent = original;
