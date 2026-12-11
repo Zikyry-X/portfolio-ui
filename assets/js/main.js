@@ -345,6 +345,35 @@
     });
   }
 
+  const canTilt = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // Мягкий 3D-наклон карточки в сторону курсора
+  function attachTilt(el) {
+    if (!canTilt || reducedMotionGlobal) return;
+    let raf = 0;
+    const max = 7;
+
+    const onMove = (e) => {
+      const rect = el.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / rect.width - 0.5;
+      const py = (e.clientY - rect.top) / rect.height - 0.5;
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        el.style.setProperty('--tiltX', (px * max).toFixed(2) + 'deg');
+        el.style.setProperty('--tiltY', (-py * max).toFixed(2) + 'deg');
+      });
+    };
+
+    const onLeave = () => {
+      cancelAnimationFrame(raf);
+      el.style.setProperty('--tiltX', '0deg');
+      el.style.setProperty('--tiltY', '0deg');
+    };
+
+    el.addEventListener('mousemove', onMove);
+    el.addEventListener('mouseleave', onLeave);
+  }
+
   function renderGallery(items) {
     if (!grid) return;
     galleryItems = items;
@@ -398,7 +427,7 @@
       card.append(img, caption);
       card.addEventListener('click', () => openLightbox(card.dataset.index | 0, card));
       card.addEventListener('error', () => card.remove(), { once: true });
-      attachTilt(card);
+      if (typeof attachTilt === 'function') attachTilt(card);
       grid.appendChild(card);
     });
 
