@@ -13,6 +13,11 @@
   <meta property="og:title" content="Zikyry — UI/UX Designer">
   <meta property="og:description" content="Дизайню интерфейсы для Roblox: HUD, меню, магазины и лендинги. Figma → готовые экраны.">
   <meta property="og:url" content="https://zikyry-x.github.io/portfolio-ui/">
+  <meta property="og:image" content="https://zikyry-x.github.io/portfolio-ui/assets/img/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://zikyry-x.github.io/portfolio-ui/assets/img/og-cover.jpg">
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -53,6 +58,7 @@
 
       <nav class="main-nav" aria-label="Основная навигация">
         <a href="#about" data-i18n="nav.about">Обо мне</a>
+        <a href="#process" data-i18n="nav.process">Процесс</a>
         <a href="#work" data-i18n="nav.work">Работы</a>
         <a href="#gallery" data-i18n="nav.gallery">Галерея</a>
         <a href="#contact" data-i18n="nav.contact">Контакты</a>
@@ -72,9 +78,10 @@
   <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
     <nav aria-label="Мобильная навигация">
       <a href="#about"><span>01</span><span data-i18n="nav.about">Обо мне</span></a>
-      <a href="#work"><span>02</span><span data-i18n="nav.work">Работы</span></a>
-      <a href="#gallery"><span>03</span><span data-i18n="nav.gallery">Галерея</span></a>
-      <a href="#contact"><span>04</span><span data-i18n="nav.contact">Контакты</span></a>
+      <a href="#process"><span>02</span><span data-i18n="nav.process">Как я работаю</span></a>
+      <a href="#work"><span>03</span><span data-i18n="nav.work">Работы</span></a>
+      <a href="#gallery"><span>04</span><span data-i18n="nav.gallery">Галерея</span></a>
+      <a href="#contact"><span>05</span><span data-i18n="nav.contact">Контакты</span></a>
     </nav>
     <div class="mobile-menu-foot">
       <a href="https://github.com/Zikyry-X" target="_blank" rel="noopener">GitHub</a>
@@ -86,10 +93,16 @@
     <!-- ================= HERO ================= -->
     <section class="hero" id="top">
       <div class="container">
-        <p class="eyebrow reveal">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span data-i18n="hero.badge">Открыт к проектам и коллаборациям</span>
-        </p>
+        <div class="hero-intro reveal">
+          <picture>
+            <source srcset="assets/img/avatar.webp" type="image/webp">
+            <img class="hero-avatar" src="assets/img/avatar.jpg" alt="Zikyry" width="68" height="68" fetchpriority="high">
+          </picture>
+          <p class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.badge">Открыт к проектам и коллаборациям</span>
+          </p>
+        </div>
 
         <h1 class="hero-name reveal" data-delay="1">ZIKYRY<span class="accent">.</span></h1>
 
@@ -201,12 +214,52 @@
       </div>
     </section>
 
+    <!-- ================= КАК Я РАБОТАЮ ================= -->
+    <section class="section section-process" id="process">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-label section-label--inline">
+            <span>02</span>
+            <span data-i18n="process.label">Как я работаю</span>
+          </div>
+          <h2 class="section-title">
+            <span data-i18n="process.title1">Просто и понятно —</span>
+            <span class="serif" data-i18n="process.title2">без сюрпризов</span>
+          </h2>
+          <p class="section-note" data-i18n="process.note">Понятный процесс: ты всегда знаешь, на каком этапе проект.</p>
+        </div>
+
+        <ol class="process">
+          <li class="process-step reveal">
+            <span class="process-num">01</span>
+            <h3 data-i18n="process.s1t">Бриф</h3>
+            <p data-i18n="process.s1d">Ты рассказываешь, что нужно и как это должно выглядеть.</p>
+          </li>
+          <li class="process-step reveal" data-delay="1">
+            <span class="process-num">02</span>
+            <h3 data-i18n="process.s2t">Референсы</h3>
+            <p data-i18n="process.s2d">Присылаешь изображения-ориентиры — я подстраиваюсь под нужный стиль.</p>
+          </li>
+          <li class="process-step reveal" data-delay="2">
+            <span class="process-num">03</span>
+            <h3 data-i18n="process.s3t">Работа</h3>
+            <p data-i18n="process.s3d">Рисую в Figma и переношу в Roblox Studio на Lua — в своём темпе, но аккуратно.</p>
+          </li>
+          <li class="process-step reveal" data-delay="3">
+            <span class="process-num">04</span>
+            <h3 data-i18n="process.s4t">Готово</h3>
+            <p data-i18n="process.s4d">Отдаю файлы и скриншоты, показываю правки. Работа появляется в галерее.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
     <!-- ================= ПРОЕКТЫ ================= -->
     <section class="section" id="work">
       <div class="container">
         <div class="section-head reveal">
           <div class="section-label section-label--inline">
-            <span>02</span>
+            <span>03</span>
             <span data-i18n="work.label">Избранные работы</span>
           </div>
           <h2 class="section-title">
@@ -294,7 +347,7 @@
         <div class="section-head reveal">
           <div>
             <div class="section-label section-label--inline">
-              <span>03</span>
+              <span>04</span>
               <span data-i18n="gallery.label">Галерея</span>
             </div>
             <h2 class="section-title">
@@ -323,7 +376,7 @@
     <section class="section section-contact" id="contact">
       <div class="container">
         <div class="section-label reveal">
-          <span>04</span>
+          <span>05</span>
           <span data-i18n="contact.label">Контакты</span>
         </div>
 
@@ -333,7 +386,7 @@
         </h2>
 
         <p class="lead contact-lead reveal" data-i18n="contact.text">
-          Открыт к заказам и коллаборациям. Пиши в Telegram — отвечаю в течение дня.
+          Открыт к первым проектам и коллаборациям. Пиши в Telegram или Discord — отвечаю в течение дня.
         </p>
 
         <div class="contact-list reveal" data-delay="1">
@@ -347,6 +400,12 @@
             <span class="contact-val">@zikyry</span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
           </a>
+          <button class="contact-row contact-copy" type="button" id="discordCopy" data-copy="zikyry">
+            <span class="contact-key">Discord</span>
+            <span class="contact-val">zikyry</span>
+            <span class="copy-hint" data-i18n="contact.copy">нажми, чтобы скопировать</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h10v10H9zM5 15V5h10"/></svg>
+          </button>
           <a class="contact-row" href="mailto:zikyry.design@gmail.com">
             <span class="contact-key">Email</span>
             <span class="contact-val">zikyry.design@gmail.com</span>
@@ -398,5 +457,11 @@
   </div>
 
   <script src="assets/js/main.js"></script>
+  <style>
+    /* пять пунктов меню — небольшой экран */
+    @media (max-width: 420px) {
+      .mobile-menu nav a { font-size: 24px; padding: 14px 0; }
+    }
+  </style>
 </body>
 </html>

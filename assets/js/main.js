@@ -32,6 +32,8 @@
   // Если галерея включена в режиме 'manifest', сюда попадут картинки
   const imageList = [];
 
+  const reducedMotionGlobal = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
 
@@ -43,6 +45,7 @@
     en: {
       'a11y.skip': 'Skip to content',
       'nav.about': 'About',
+      'nav.process': 'Process',
       'nav.work': 'Work',
       'nav.gallery': 'Gallery',
       'nav.contact': 'Contact',
@@ -73,6 +76,19 @@
       'about.stat1': 'works in the gallery',
       'about.stat2': 'projects in the portfolio',
 
+      'process.label': 'How I work',
+      'process.title1': 'Simple and clear —',
+      'process.title2': 'no surprises',
+      'process.note': 'A clear process: you always know where the project stands.',
+      'process.s1t': 'Brief',
+      'process.s1d': 'You tell me what you need and how it should look.',
+      'process.s2t': 'References',
+      'process.s2d': 'You send reference images — I match the style you want.',
+      'process.s3t': 'Work',
+      'process.s3d': "I design in Figma and build it in Roblox Studio with Lua — at my own careful pace.",
+      'process.s4t': 'Delivery',
+      'process.s4d': 'I hand over files and screenshots, and show revisions. The work goes to the gallery.',
+
       'work.label': 'Selected work',
       'work.title1': 'Projects',
       'work.title2': "I'm proud of",
@@ -95,6 +111,7 @@
       'contact.title1': 'Got an idea?',
       'contact.title2': "Let's talk.",
       'contact.text': "I'm open to commissions and collaborations. Message me on Telegram — I usually reply within a day.",
+      'contact.copy': 'click to copy',
       'contact.cta': 'Message on Telegram',
       'contact.available': 'Available for new projects',
 
@@ -251,6 +268,35 @@
     }
   }
 
+  const canTilt = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // Мягкий 3D-наклон карточки в сторону курсора
+  function attachTilt(el) {
+    if (!canTilt || reducedMotionGlobal) return;
+    let raf = 0;
+    const max = 7;
+
+    const onMove = (e) => {
+      const rect = el.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / rect.width - 0.5;
+      const py = (e.clientY - rect.top) / rect.height - 0.5;
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        el.style.setProperty('--tiltX', (px * max).toFixed(2) + 'deg');
+        el.style.setProperty('--tiltY', (-py * max).toFixed(2) + 'deg');
+      });
+    };
+
+    const onLeave = () => {
+      cancelAnimationFrame(raf);
+      el.style.setProperty('--tiltX', '0deg');
+      el.style.setProperty('--tiltY', '0deg');
+    };
+
+    el.addEventListener('mousemove', onMove);
+    el.addEventListener('mouseleave', onLeave);
+  }
+
   function renderGallery(items) {
     if (!grid) return;
     galleryItems = items;
@@ -280,6 +326,7 @@
 
       card.appendChild(img);
       card.addEventListener('click', () => openLightbox(index));
+      attachTilt(card);
       grid.appendChild(card);
     });
   }
@@ -388,6 +435,43 @@
   });
 
   /* =======================================================
+     4.5 КОПИРОВАНИЕ DISCORD
+     ======================================================= */
+
+  const discordBtn = $('#discordCopy');
+  if (discordBtn) {
+    const hint = $('.copy-hint', discordBtn);
+    discordBtn.addEventListener('click', async () => {
+      const value = discordBtn.dataset.copy || '';
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(value);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = value;
+          ta.setAttribute('readonly', '');
+          ta.style.cssText = 'position:fixed;top:-999px;opacity:0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+        }
+        if (hint) {
+          const original = hint.textContent;
+          hint.textContent = window.__zikyryLang === 'en' ? 'copied!' : 'скопировано!';
+          discordBtn.classList.add('is-copied');
+          setTimeout(() => {
+            hint.textContent = original;
+            discordBtn.classList.remove('is-copied');
+          }, 1800);
+        }
+      } catch (e) {
+        console.warn('[discord copy]', e);
+      }
+    });
+  }
+
+  /* =======================================================
      5. ШАПКА, МОБИЛЬНОЕ МЕНЮ, ПОЯВЛЕНИЕ ПРИ СКРОЛЛЕ
      ======================================================= */
 
@@ -420,9 +504,7 @@
     });
   }
 
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if ('IntersectionObserver' in window && !reducedMotion) {
+  if ('IntersectionObserver' in window && !reducedMotionGlobal) {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
