@@ -98,7 +98,22 @@ h1,h2,h3,p{margin:0}
 .btn-secondary:hover{background:var(--s3);border-color:var(--line-hover)}
 
 /* Hero */
-.hero{min-height:calc(100svh - var(--header));display:flex;align-items:center;justify-content:center;text-align:center;padding-block:64px}
+.hero{
+  position:relative;overflow:hidden;
+  min-height:calc(100svh - var(--header));
+  display:flex;align-items:center;justify-content:center;text-align:center;padding-block:64px;
+}
+.hero-burst{
+  position:absolute;inset:0;z-index:0;pointer-events:auto;
+  opacity:.55;
+  -webkit-mask-image:radial-gradient(120% 90% at 50% 45%, #000 45%, transparent 100%);
+  mask-image:radial-gradient(120% 90% at 50% 45%, #000 45%, transparent 100%);
+}
+.hero-burst canvas{display:block;width:100%;height:100%}
+.hero-content{position:relative;z-index:1;pointer-events:none}
+.hero-content a,.hero-content button{pointer-events:auto}
+@media (prefers-reduced-motion: reduce){.hero-burst{opacity:.3}}
+@media (max-width:720px){.hero-burst{opacity:.45}}
 .hero-inner{display:flex;flex-direction:column;align-items:center}
 .avatar{
   display:block;width:96px;height:96px;border-radius:50%;
@@ -272,7 +287,8 @@ a.contact-row:hover,button.contact-row:hover{background:var(--s3)}
 
 <main id="main">
   <section class="hero" id="top">
-    <div class="container">
+    <div class="hero-burst" id="heroBurst" aria-hidden="true"></div>
+    <div class="container hero-content">
       <div class="hero-inner">
         <picture>
           <source srcset="assets/img/avatar.webp" type="image/webp">
@@ -747,6 +763,40 @@ a.contact-row:hover,button.contact-row:hover{background:var(--s3)}
     renderGrid();
   });
 })();
+</script>
+<script src="assets/js/prismatic-burst.js"></script>
+<script>
+  (function () {
+    var host = document.getElementById('heroBurst');
+    if (!host || !window.PrismaticBurst) return;
+    // цвета — из палитры сайта, не фиолетовые из примера
+    window.__heroBurst = window.PrismaticBurst.mount(host, {
+      colors: ['#5b9dff', '#818cf8', '#38bdf8', '#a5b4fc'],
+      animationType: 'rotate3d',
+      intensity: 1.5,
+      speed: 0.35,
+      zoom: 1,
+      rayWidth: 1,
+      twist: 0,
+      glow: 0.45,
+      grain: 0.8,
+      fade: 0.35,
+      mouseInteraction: true,
+      mouseStrength: 0.4,
+      clickBurst: true,
+      intro: true,
+      quality: 'high',
+      centerFade: 1.1
+    });
+    // пауза, когда hero не виден — не жжём батарею
+    if (window.__heroBurst && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        var on = entries.some(function (e) { return e.isIntersecting; });
+        if (window.__heroBurst.update) window.__heroBurst.update({ paused: !on });
+      }, { threshold: 0.05 });
+      io.observe(host);
+    }
+  })();
 </script>
 </body>
 </html>
