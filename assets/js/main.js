@@ -51,75 +51,71 @@
       'nav.contact': 'Contact',
       'nav.menu': 'Menu',
 
-      'hero.badge': 'Open to projects and collaborations',
-      'hero.roleSerif': 'UI/UX designer',
-      'hero.roleRest': 'of interfaces for Roblox',
-      'hero.text': 'I craft clean, fast interfaces — from early Figma sketches to final in-game screens. Minimalism, tidy grids and attention to detail.',
+      'hero.role': 'UI/UX designer of Roblox interfaces',
+      'hero.meta': 'Figma · Roblox Studio · Lua',
       'hero.ctaWork': 'View work',
       'hero.ctaContact': 'Get in touch',
+      'hero.badge': 'Open to first projects',
       'hero.location': 'Chelyabinsk · UTC+5',
       'hero.scroll': 'Scroll',
 
       'about.label': 'About me',
-      'about.title1': 'Design that',
-      'about.title2': "never gets in the way",
-      'about.p1': "Hi, I'm Zikyry. An aspiring UI/UX designer crafting interfaces for Roblox — HUDs, menus, shops and inventories. I love minimalism, tidy grids and thoughtful states, so a game feels whole and effortless.",
-      'about.p2': 'I work in Figma and Roblox Studio: drawing screens, building components and porting them into the game with Lua. I learn from every project and keep growing this portfolio.',
-      'about.fact1k': 'Experience',
-      'about.fact1v': 'Under a year in interface design',
-      'about.fact2k': 'Tools',
-      'about.fact2v': 'Figma, Roblox Studio',
-      'about.fact3k': 'Code',
-      'about.fact3v': 'Lua in Roblox Studio',
-      'about.fact4k': 'Status',
-      'about.fact4v': 'Looking for first projects',
-      'about.stat1': 'works in the gallery',
-      'about.stat2': 'projects in the portfolio',
+      'about.title': 'Aspiring UI/UX designer for Roblox',
+      'about.p1': "Hi, I'm Zikyry. I design interfaces for Roblox — HUDs, menus, shops and inventories. I work in Figma and Roblox Studio, porting layouts into the game with Lua.",
+      'about.stat1': 'years in design',
+      'about.stat2': 'works in the portfolio',
+      'about.stat3': 'orders — be the first',
+      'about.c1t': 'Interfaces',
+      'about.c1d': 'HUDs, menus and shops that read at a glance and work on a phone.',
+      'about.c1l1': 'Game HUDs',
+      'about.c1l2': 'Shops and rewards',
+      'about.c1l3': 'Inventories',
+      'about.c2t': 'In-game build',
+      'about.c2d': 'I port layouts into Roblox Studio with Lua — the interface works, not just looks.',
+      'about.c2l1': 'Roblox Studio',
+      'about.c2l3': 'Screen adaptivity',
+      'about.c3t': 'My pace',
+      'about.c3d': "Not the fastest, but careful — I finish the details before handing anything over.",
+      'about.c3l1': 'Attention to detail',
+      'about.c3l2': 'Steady pace',
+      'about.c3l3': 'Revisions without arguing',
 
       'process.label': 'How I work',
-      'process.title1': 'Simple and clear —',
-      'process.title2': 'no surprises',
-      'process.note': 'A clear process: you always know where the project stands.',
+      'process.title': 'Simple and clear — no surprises',
       'process.s1t': 'Brief',
       'process.s1d': 'You tell me what you need and how it should look.',
       'process.s2t': 'References',
       'process.s2d': 'You send reference images — I match the style you want.',
       'process.s3t': 'Work',
-      'process.s3d': "I design in Figma and build it in Roblox Studio with Lua — at my own careful pace.",
+      'process.s3d': 'I design in Figma and build it in Roblox Studio with Lua — at my own careful pace.',
       'process.s4t': 'Delivery',
-      'process.s4d': 'I hand over files and screenshots, and show revisions. The work goes to the gallery.',
+      'process.s4d': 'I hand over files and screenshots, show revisions. The work goes to the gallery.',
 
       'work.label': 'Work',
-      'work.title1': 'Interfaces',
+      'work.title1': 'Interfaces,',
       'work.title2': 'you want to click',
       'work.note': 'Click any work to open it full size',
       'work.fAll': 'All',
       'work.fUi': 'Interfaces',
       'work.fConcept': 'Concepts',
-      'work.hint': 'Works load from the gallery/ folder — new ones appear here automatically.',
+      'work.hint': 'Works load from the gallery/ folder — new ones appear here automatically',
 
-      'gallery.label': 'Gallery',
-      'gallery.title1': 'Experiments',
-      'gallery.title2': '& fragments of work',
-      'gallery.note': 'Concepts, motion studies and interface details. Click an image to see it larger.',
-      'gallery.hint': 'Updated regularly — new work shows up here automatically.',
-      'gallery.empty': 'The gallery is empty for now — new work is coming soon.',
-      'gallery.error': 'The gallery will appear on the published site. Add your images to the gallery/ folder and they will show up here.',
+      'gallery.empty': 'Nothing here yet — new work is coming soon',
+      'gallery.error': 'Could not load the works. Check your connection and reload the page',
+      'lb.close': 'Close',
+      'lb.prev': 'Previous work',
+      'lb.next': 'Next work',
 
       'contact.label': 'Contact',
       'contact.title1': 'Got an idea?',
       'contact.title2': "Let's talk",
-      'contact.text': "I'm open to commissions and collaborations. Message me on Telegram — I usually reply within a day.",
+      'contact.text': "I'm open to first projects and collaborations. Message me on Telegram or Discord — I usually reply within a day.",
       'contact.copy': 'click to copy',
       'contact.cta': 'Message on Telegram',
       'contact.available': 'Available for new projects',
 
       'footer.note': 'Made with attention to detail',
-      'footer.top': 'Back to top',
-
-      'lb.close': 'Close',
-      'lb.prev': 'Previous work',
-      'lb.next': 'Next work'
+      'footer.top': 'Back to top'
     }
   };
 
@@ -314,11 +310,8 @@
   // Живые цифры в блоке «Обо мне»: считаются по факту, без выдуманных значений
   function updateStats() {
     const works = $('#statWorks');
-    const projects = $('#statProjects');
-    if (works) works.textContent = String(galleryItems.length);
-    if (projects) {
-      const concepts = galleryItems.filter((i) => i.kind === 'concept').length;
-      projects.textContent = String(concepts);
+    if (works) {
+      works.textContent = galleryItems.length ? String(galleryItems.length) : '0';
     }
   }
 

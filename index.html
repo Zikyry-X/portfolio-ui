@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=5">
+  <link rel="stylesheet" href="assets/css/style.css?v=6">
 
   <script>
     /* Класс js включает анимации появления только при работе скриптов */
@@ -93,106 +93,112 @@
   <main id="main">
     <!-- ================= HERO ================= -->
     <section class="hero" id="top">
-      <div class="container">
-        <div class="hero-intro reveal">
-          <picture>
-            <source srcset="assets/img/avatar.webp" type="image/webp">
-            <img class="hero-avatar" src="assets/img/avatar.jpg" alt="Zikyry" width="68" height="68" fetchpriority="high">
-          </picture>
-          <p class="eyebrow">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span data-i18n="hero.badge">Открыт к проектам и коллаборациям</span>
-          </p>
+      <div class="container hero-center">
+        <picture class="hero-avatar-wrap reveal">
+          <source srcset="assets/img/avatar.webp" type="image/webp">
+          <img class="hero-avatar" src="assets/img/avatar.jpg" alt="Zikyry" width="96" height="96" fetchpriority="high">
+        </picture>
+
+        <h1 class="hero-name reveal" data-delay="1">ZIKYRY</h1>
+
+        <p class="hero-role reveal" data-delay="2">
+          <span data-i18n="hero.role">UI/UX-дизайнер интерфейсов для Roblox</span>
+        </p>
+
+        <p class="hero-meta reveal" data-delay="2" data-i18n="hero.meta">Figma · Roblox Studio · Lua</p>
+
+        <div class="hero-cta reveal" data-delay="3">
+          <a class="btn btn-primary" href="#work">
+            <span data-i18n="hero.ctaWork">Смотреть работы</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#contact" data-i18n="hero.ctaContact">Связаться</a>
         </div>
 
-        <h1 class="hero-name reveal" data-delay="1">ZIKYRY<span class="accent">.</span></h1>
-
-        <div class="hero-bottom">
-          <p class="hero-role reveal" data-delay="2">
-            <span class="serif" data-i18n="hero.roleSerif">UI/UX-дизайнер</span>
-            <span data-i18n="hero.roleRest">интерфейсов для Roblox</span>
-          </p>
-
-          <div class="hero-side reveal" data-delay="3">
-            <p class="hero-text" data-i18n="hero.text">
-              Проектирую чистые и быстрые интерфейсы — от первых набросков в Figma до готовых экранов в игре.
-              Минимализм, аккуратная сетка и внимание к деталям.
-            </p>
-            <div class="hero-cta">
-              <a class="btn btn-primary" href="#work">
-                <span data-i18n="hero.ctaWork">Смотреть работы</span>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </a>
-              <a class="btn btn-ghost" href="#contact" data-i18n="hero.ctaContact">Связаться</a>
-            </div>
-          </div>
-        </div>
+        <p class="hero-status reveal" data-delay="3">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span data-i18n="hero.badge">Открыт к первым проектам</span>
+        </p>
       </div>
 
-      <div class="container hero-foot">
-        <span class="hero-foot-item" data-i18n="hero.location">Челябинск · UTC+5</span>
-        <a class="scroll-hint" href="#about" aria-label="Прокрутить вниз">
-          <span data-i18n="hero.scroll">Листай</span>
-          <span class="scroll-line" aria-hidden="true"></span>
-        </a>
-        <span class="hero-foot-item">© 2026</span>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Roblox Studio</span><i>·</i>
+          <span>Figma</span><i>·</i>
+          <span>HUD</span><i>·</i>
+          <span>Меню и магазины</span><i>·</i>
+          <span>Инвентарь</span><i>·</i>
+          <span>Lua</span><i>·</i>
+          <span>Дизайн-системы</span><i>·</i>
+          <span>Roblox Studio</span><i>·</i>
+          <span>Figma</span><i>·</i>
+          <span>HUD</span><i>·</i>
+          <span>Меню и магазины</span><i>·</i>
+          <span>Инвентарь</span><i>·</i>
+          <span>Lua</span><i>·</i>
+          <span>Дизайн-системы</span><i>·</i>
+        </div>
       </div>
     </section>
 
     <!-- ================= ОБО МНЕ ================= -->
     <section class="section" id="about">
-      <div class="container section-grid">
-        <div class="section-label reveal">
-          <span>01</span>
-          <span data-i18n="about.label">Обо мне</span>
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-kicker" data-i18n="about.label">Обо мне</p>
+          <h2 class="section-title" data-i18n="about.title">Начинающий UI/UX-дизайнер для Roblox</h2>
         </div>
 
-        <div class="section-body">
-          <h2 class="section-title reveal">
-            <span data-i18n="about.title1">Дизайн, который</span>
-            <span class="serif" data-i18n="about.title2">не мешает играть</span>
-          </h2>
+        <p class="lead reveal" data-i18n="about.p1">
+          Привет, я Zikyry. Проектирую интерфейсы для Roblox — HUD, меню, магазины и инвентари.
+          Работаю в Figma и Roblox Studio, переношу макеты в игру на Lua.
+        </p>
 
-          <p class="lead reveal" data-delay="1" data-i18n="about.p1">
-            Привет, я Zikyry. Дизайню интерфейсы для Roblox: игровые HUD, меню, магазины, инвентари
-            и лендинги для команд. Люблю минимализм, аккуратную сетку и продуманные состояния —
-            чтобы игра ощущалась цельной и лёгкой.
-          </p>
-          <p class="lead reveal" data-delay="2" data-i18n="about.p2">
-            Работаю в Figma, собираю интерактивные прототипы и передаю макеты так, чтобы разработчикам
-            было просто: токены, компоненты, спецификации. Параллельно развиваю собственные проекты
-            и команду AmetystTeam.
-          </p>
-
-          <div class="facts reveal" data-delay="3">
-            <div class="fact">
-              <span class="fact-k" data-i18n="about.fact1k">Опыт</span>
-              <span class="fact-v" data-i18n="about.fact1v">Меньше года в дизайне интерфейсов</span>
-            </div>
-            <div class="fact">
-              <span class="fact-k" data-i18n="about.fact2k">Инструменты</span>
-              <span class="fact-v" data-i18n="about.fact2v">Figma, Roblox Studio</span>
-            </div>
-            <div class="fact">
-              <span class="fact-k" data-i18n="about.fact3k">Код</span>
-              <span class="fact-v" data-i18n="about.fact3v">Lua в Roblox Studio</span>
-            </div>
-            <div class="fact">
-              <span class="fact-k" data-i18n="about.fact4k">Статус</span>
-              <span class="fact-v" data-i18n="about.fact4v">Ищу первые проекты</span>
-            </div>
+        <div class="stats reveal" data-delay="1">
+          <div class="stat">
+            <span class="stat-num">—</span>
+            <span class="stat-label" data-i18n="about.stat1">лет в дизайне</span>
           </div>
-
-          <div class="stats reveal" data-delay="4">
-            <div class="stat">
-              <span class="stat-num" id="statWorks">—</span>
-              <span class="stat-label" data-i18n="about.stat1">работ в галерее</span>
-            </div>
-            <div class="stat">
-              <span class="stat-num" id="statProjects">—</span>
-              <span class="stat-label" data-i18n="about.stat2">проекта в портфолио</span>
-            </div>
+          <div class="stat">
+            <span class="stat-num" id="statWorks">—</span>
+            <span class="stat-label" data-i18n="about.stat2">работ в портфолио</span>
           </div>
+          <div class="stat">
+            <span class="stat-num">0</span>
+            <span class="stat-label" data-i18n="about.stat3">заказов — стань первым</span>
+          </div>
+        </div>
+
+        <div class="cards reveal" data-delay="2">
+          <article class="card">
+            <h3 data-i18n="about.c1t">Интерфейсы</h3>
+            <p data-i18n="about.c1d">HUD, меню и магазины — понятные с первого взгляда и удобные с телефона.</p>
+            <ul>
+              <li data-i18n="about.c1l1">Игровые HUD</li>
+              <li data-i18n="about.c1l2">Магазины и награды</li>
+              <li data-i18n="about.c1l3">Инвентари</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3 data-i18n="about.c2t">Вёрстка в игре</h3>
+            <p data-i18n="about.c2d">Переношу макеты в Roblox Studio на Lua — интерфейс работает, а не только выглядит.</p>
+            <ul>
+              <li data-i18n="about.c2l1">Roblox Studio</li>
+              <li>Lua</li>
+              <li data-i18n="about.c2l3">Адаптив под экран</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3 data-i18n="about.c3t">Мой темп</h3>
+            <p data-i18n="about.c3d">Не самый быстрый, зато аккуратный — довожу детали до конца, прежде чем отдать.</p>
+            <ul>
+              <li data-i18n="about.c3l1">Внимание к деталям</li>
+              <li data-i18n="about.c3l2">Спокойный темп</li>
+              <li data-i18n="about.c3l3">Правки без споров</li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
@@ -201,15 +207,8 @@
     <section class="section section-process" id="process">
       <div class="container">
         <div class="section-head reveal">
-          <div class="section-label section-label--inline">
-            <span>02</span>
-            <span data-i18n="process.label">Как я работаю</span>
-          </div>
-          <h2 class="section-title">
-            <span data-i18n="process.title1">Просто и понятно —</span>
-            <span class="serif" data-i18n="process.title2">без сюрпризов</span>
-          </h2>
-          <p class="section-note" data-i18n="process.note">Понятный процесс: ты всегда знаешь, на каком этапе проект.</p>
+          <p class="section-kicker" data-i18n="process.label">Как я работаю</p>
+          <h2 class="section-title" data-i18n="process.title">Просто и понятно — без сюрпризов</h2>
         </div>
 
         <ol class="process">
@@ -242,10 +241,7 @@
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <div class="section-label section-label--inline">
-              <span>03</span>
-              <span data-i18n="work.label">Работы</span>
-            </div>
+            <p class="section-kicker" data-i18n="work.label">Работы</p>
             <h2 class="section-title">
               <span data-i18n="work.title1">Интерфейсы,</span>
               <span class="serif" data-i18n="work.title2">в которые хочется играть</span>
@@ -281,10 +277,7 @@
     -->
     <section class="section section-contact" id="contact">
       <div class="container">
-        <div class="section-label reveal">
-          <span>04</span>
-          <span data-i18n="contact.label">Контакты</span>
-        </div>
+        <p class="section-kicker reveal" data-i18n="contact.label">Контакты</p>
 
         <h2 class="contact-title reveal">
           <span data-i18n="contact.title1">Есть идея?</span>
@@ -362,7 +355,7 @@
     </button>
   </div>
 
-  <script src="assets/js/main.js?v=5"></script>
+  <script src="assets/js/main.js?v=6"></script>
   <style>
     /* пять пунктов меню — небольшой экран */
     @media (max-width: 420px) {
