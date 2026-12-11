@@ -61,7 +61,7 @@ window.SITE_CONFIG = {
    */
   links: {
     // Telegram: только username без @ и без ссылки
-    telegram: 'нету',
+    telegram: '',
 
     // Email: полный адрес. Письмо откроется в почтовой программе
     email: 'zikyry666@gmail.com',
