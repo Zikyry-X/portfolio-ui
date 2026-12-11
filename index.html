@@ -126,6 +126,10 @@ h1,h2,h3,p{margin:0}
   width:100%;
   height:100%;
 }
+/* конфиг может отключить фоны: класс ставит site-config-apply.js */
+html.no-hero-bg .hero-burst.prism{display:none}
+html.no-waves .page-waves.waves{display:none}
+
 /* ---------- фон: волны от ленты навыков до конца страницы ---------- */
 .page-waves.waves{
   position:fixed;
@@ -451,6 +455,8 @@ a.contact-row:hover,button.contact-row:hover{background:var(--s3)}
   <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Вперёд" data-i18n-aria="lb_next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
 </div>
 
+<script src="assets/js/site-config.js?v=1"></script>
+<script src="assets/js/site-config-apply.js?v=1"></script>
 <script>
 (function () {
   'use strict';
@@ -516,6 +522,15 @@ a.contact-row:hover,button.contact-row:hover{background:var(--s3)}
       footer_note: 'Roblox interfaces, calm and careful', footer_top: 'Back to top'
     }
   };
+
+  // тексты из site-config.js перекрывают встроенные
+  var SHARED = window.I18N_SHARED || {};
+  ['ru', 'en'].forEach(function (code) {
+    if (!SHARED[code]) return;
+    Object.keys(SHARED[code]).forEach(function (key) {
+      if (SHARED[code][key] != null) I18N[code][key] = SHARED[code][key];
+    });
+  });
 
   var lang = 'ru';
   try { var saved = localStorage.getItem('zikyry-lang'); if (saved === 'ru' || saved === 'en') lang = saved; } catch (e) {}
