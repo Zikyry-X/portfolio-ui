@@ -110,6 +110,8 @@ h1,h2,h3,p{margin:0}
   mask-image:radial-gradient(120% 90% at 50% 45%, #000 45%, transparent 100%);
 }
 .hero-burst canvas{display:block;width:100%;height:100%}
+.prism{position:relative;width:100%;height:100%;overflow:hidden}
+.prism-canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
 .hero-content{position:relative;z-index:1;pointer-events:none}
 .hero-content a,.hero-content button{pointer-events:auto}
 @media (prefers-reduced-motion: reduce){.hero-burst{opacity:.3}}
@@ -287,7 +289,7 @@ a.contact-row:hover,button.contact-row:hover{background:var(--s3)}
 
 <main id="main">
   <section class="hero" id="top">
-    <div class="hero-burst" id="heroBurst" aria-hidden="true"></div>
+    <div class="hero-burst prism" id="heroBurst" aria-hidden="true"></div>
     <div class="container hero-content">
       <div class="hero-inner">
         <picture>
@@ -764,38 +766,30 @@ a.contact-row:hover,button.contact-row:hover{background:var(--s3)}
   });
 })();
 </script>
-<script src="assets/js/prismatic-burst.js"></script>
+<script src="assets/js/prism.js"></script>
 <script>
   (function () {
     var host = document.getElementById('heroBurst');
-    if (!host || !window.PrismaticBurst) return;
-    // цвета — из палитры сайта, не фиолетовые из примера
-    window.__heroBurst = window.PrismaticBurst.mount(host, {
+    if (!host || !window.Prism) return;
+    // пресет classic из Background Studio, цвета — из палитры сайта
+    window.__heroPrism = window.Prism.mount(host, {
       colors: ['#5b9dff', '#818cf8', '#38bdf8', '#a5b4fc'],
-      animationType: 'rotate3d',
-      intensity: 1.5,
-      speed: 0.35,
-      zoom: 1,
-      rayWidth: 1,
-      twist: 0,
-      glow: 0.45,
-      grain: 0.8,
-      fade: 0.35,
-      mouseInteraction: true,
-      mouseStrength: 0.4,
-      clickBurst: true,
+      animationType: 'rotate',
+      timeScale: 0.5,
+      glow: 1,
+      scale: 3.6,
+      height: 3.5,
+      baseWidth: 5.5,
+      hueShift: 0,
+      colorFrequency: 1,
+      saturation: 1.5,
+      noise: 0,
+      interactive: true,
+      hoverStrength: 2,
+      inertia: 0.05,
       intro: true,
-      quality: 'high',
-      centerFade: 1.1
+      resolution: 0.5
     });
-    // пауза, когда hero не виден — не жжём батарею
-    if (window.__heroBurst && 'IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (entries) {
-        var on = entries.some(function (e) { return e.isIntersecting; });
-        if (window.__heroBurst.update) window.__heroBurst.update({ paused: !on });
-      }, { threshold: 0.05 });
-      io.observe(host);
-    }
   })();
 </script>
 </body>
