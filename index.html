@@ -43,6 +43,7 @@
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header) + 16px);-webkit-text-size-adjust:100%}
 body{
+  position:relative;
   margin:0;background:var(--bg);color:var(--text);
   font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   font-weight:400;font-size:16px;line-height:1.6;
@@ -128,13 +129,12 @@ h1,h2,h3,p{margin:0}
 /* ---------- фон: волны от ленты навыков до конца страницы ---------- */
 .page-waves.waves{
   position:fixed;
-  top:var(--waves-top, 100vh);
-  left:0;right:0;bottom:0;
+  inset:0;
   z-index:0;
-  pointer-events:auto;
-  opacity:.5;
-  -webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 12%, #000 100%);
-  mask-image:linear-gradient(to bottom, transparent 0, #000 12%, #000 100%);
+  pointer-events:none;   /* клики проходят к контенту, фон не мешает */
+  opacity:.6;
+  -webkit-mask-image:var(--waves-mask, linear-gradient(to bottom, transparent, transparent));
+  mask-image:var(--waves-mask, linear-gradient(to bottom, transparent, transparent));
 }
 .page-waves .waves__canvas{
   position:absolute;
@@ -143,8 +143,14 @@ h1,h2,h3,p{margin:0}
   width:100%;
   height:100%;
 }
-@media (prefers-reduced-motion: reduce){ .page-waves.waves{opacity:.28} }
-@media (max-width:720px){ .page-waves.waves{opacity:.36} }
+/* если WebGL2 нет — статичная сетка линий вместо канваса */
+.page-waves.waves.waves--static{
+  background:
+    repeating-linear-gradient(90deg, rgba(91,157,255,.10) 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(0deg, rgba(91,157,255,.06) 0 1px, transparent 1px 26px);
+}
+@media (prefers-reduced-motion: reduce){ .page-waves.waves{opacity:.32} }
+@media (max-width:720px){ .page-waves.waves{opacity:.42} }
 
 .hero-content{position:relative;z-index:1;pointer-events:none}
 .hero-content a,.hero-content button{pointer-events:auto}
@@ -811,17 +817,48 @@ a.contact-row:hover,button.contact-row:hover{background:var(--s3)}
     var host = document.getElementById('pageWaves');
     if (!host || !window.Waves) return;
 
-    // волны начинаются там, где заканчивается лента навыков
-    function syncTop() {
-      var marquee = document.querySelector('.marquee');
+    // Слой зафиксирован на вьюпорте (огромный канвас на всю страницу
+    // не влезает в лимит текстур GPU). Начало волн задаём маской:
+    // выше ленты навыков всё прозрачно, ниже — видно.
+    var root = document.documentElement;
+    var marquee = document.querySelector('.marquee');
+
+    function syncMask() {
       if (!marquee) return;
-      var bottom = Math.round(marquee.getBoundingClientRect().bottom + window.scrollY);
-      document.documentElement.style.setProperty('--waves-top', bottom + 'px');
+      var rect = marquee.getBoundingClientRect();
+      var h = window.innerHeight || 1;
+      // доля вьюпорта, занятая лентой сверху
+      var cut = Math.min(1, Math.max(0, rect.bottom / h));
+      var solid = Math.min(1, cut + 0.06);
+      root.style.setProperty('--waves-mask',
+        'linear-gradient(to bottom, transparent ' + (cut * 100).toFixed(2) + '%,' +
+        '#000 ' + (solid * 100).toFixed(2) + '%,#000 100%)');
     }
 
-    syncTop();
-    window.addEventListener('resize', syncTop, { passive: true });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncTop);
+    // переключение языка меняет длину текстов и положение ленты
+    document.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('[data-lang]')) {
+        setTimeout(syncMask, 60);
+        setTimeout(syncMask, 300);
+      }
+    });
+
+    // слой кликов не перехватывает (pointer-events:none), поэтому
+    // ведём волны от событий страницы, но реагируем только ниже ленты
+    function belowMarquee(event) {
+      if (!marquee) return false;
+      return event.clientY >= marquee.getBoundingClientRect().bottom;
+    }
+
+    function wave(event, ripple) {
+      var inst = window.__pageWaves;
+      if (inst && inst.pointer) inst.pointer(event, ripple);
+    }
+
+    syncMask();
+    window.addEventListener('resize', syncMask, { passive: true });
+    window.addEventListener('scroll', syncMask, { passive: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncMask);
 
     window.__pageWaves = window.Waves.mount(host, {
       lineColor: '#5b9dff',
@@ -844,6 +881,15 @@ a.contact-row:hover,button.contact-row:hover{background:var(--s3)}
       fade: 0.25,
       opacity: 1
     });
+
+    window.addEventListener('pointermove', function (e) {
+      if (belowMarquee(e)) wave(e, false);
+    }, { passive: true });
+
+    window.addEventListener('pointerdown', function (e) {
+      if (e.target.closest && e.target.closest('a, button, [role="button"], input, textarea, select, .work, .pill')) return;
+      if (belowMarquee(e)) wave(e, true);
+    }, { passive: true });
   })();
 </script>
 <script>

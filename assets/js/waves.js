@@ -258,14 +258,16 @@
     // нет WebGL2 — убираем canvas и тихо выходим
     if (!gl) {
       if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
+      container.classList.add('waves--static');
       if (window.__wavesDebug) console.warn('[Waves] WebGL2 недоступен');
-      return { destroy: function () {}, update: function () {} };
+      return { destroy: function () {}, update: function () {}, pointer: function () {} };
     }
 
     var program = link(gl);
     if (!program) {
       if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
-      return { destroy: function () {}, update: function () {} };
+      container.classList.add('waves--static');
+      return { destroy: function () {}, update: function () {}, pointer: function () {} };
     }
     var u = program.uniforms;
 
@@ -671,7 +673,24 @@
     document.addEventListener('visibilitychange', onVisibility);
     resize();
 
+    // внешние события (слой с pointer-events:none не получает их сам)
+    function pointerFromEvent(event, ripple) {
+      if (destroyed) return;
+      var placed = place(event, event.pointerType !== 'mouse');
+      if (ripple && placed.inside && settings.clickRipple && !settings.paused && !reduce) {
+        ripples.push({
+          x: placed.x,
+          y: placed.y,
+          age: 0,
+          range: Math.max(360, Math.hypot(placed.rect.width, placed.rect.height) * 0.55)
+        });
+        if (ripples.length > 6) ripples.shift();
+      }
+      wake();
+    }
+
     return {
+      pointer: pointerFromEvent,
       destroy: function () {
         destroyed = true;
         cancelAnimationFrame(raf);
