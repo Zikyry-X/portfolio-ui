@@ -50,13 +50,13 @@ window.SITE_CONFIG = {
    */
   links: {
     // Telegram: только username без @ и без ссылки
-    telegram: 'zikyry',
+    telegram: 'нету',
 
     // Email: полный адрес. Письмо откроется в почтовой программе
-    email: 'zikyry.design@gmail.com',
+    email: 'zikyry666@gmail.com',
 
     // Discord: username. По клику копируется в буфер обмена
-    discord: 'zikyry',
+    discord: 'ferrarik_12378',
 
     // GitHub: username без @
     github: 'Zikyry-X'
